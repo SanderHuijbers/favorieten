@@ -707,15 +707,23 @@
         document.documentElement.scrollTop = 0;
     }
 
-    // Briefly glow the search buttons when the user starts typing in the search field
+    // Glow the search buttons only on the first keystroke; keep them lit while the field has text
+    var searchForm = document.querySelector(".search-form");
     var searchInput = document.querySelector(".search-engine-input");
     var searchButtons = document.querySelectorAll(".search-engine-button");
     searchInput.addEventListener("input", function () {
-        searchButtons.forEach(function (btn) {
-            btn.classList.remove("glow");
-            void btn.offsetWidth; // force reflow so the animation restarts on every keystroke
-            btn.classList.add("glow");
-        });
+        if (searchInput.value.length > 0) {
+            searchForm.classList.add("has-text");
+        } else {
+            searchForm.classList.remove("has-text");
+        }
+        if (searchInput.value.length === 1) {
+            searchButtons.forEach(function (btn) {
+                btn.classList.remove("glow");
+                void btn.offsetWidth; // force reflow so the animation restarts
+                btn.classList.add("glow");
+            });
+        }
     });
 </script>
 

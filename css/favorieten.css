@@ -176,7 +176,11 @@ li {
 }
 
 .search-engine-button.glow {
-  animation: button-glow 0.7s ease-out;
+  animation: button-glow 2.1s ease-out;
+}
+
+.search-form.has-text .search-engine-button {
+  background-color: rgba(255, 255, 255, 0.853);
 }
 
 header titlebar h1 {
