@@ -58,9 +58,30 @@
         </navigation>
     </header>
     <div class="grid-center">
-        <form action="https://www.ecosia.org/search" method="get" target="_blank">
-            <input class="search-engine-input" type="text" name="q" placeholder="Zoek met Ecosia" required>
-            <button class="search-engine-button" type="submit"> &#x1F50E; </button>
+        <form class="search-form" action="https://www.ecosia.org/search" method="get" target="_blank">
+            <input class="search-engine-input" type="text" name="q" placeholder="Zoeken..." required>
+            <div class="search-buttons">
+            <button class="search-engine-button" type="submit" formaction="https://www.ecosia.org/search" title="Zoek met Ecosia" aria-label="Zoek met Ecosia">
+                <span class="btn-label">Ecosia</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#008009"/><path d="M12 4l3.5 5h-2l3 5h-9l3-5H8.5z" fill="#fff"/><rect x="11" y="14" width="2" height="5" fill="#fff"/></svg>
+            </button>
+            <button class="search-engine-button" type="submit" formaction="https://duckduckgo.com/" title="Zoek met DuckDuckGo" aria-label="Zoek met DuckDuckGo">
+                <span class="btn-label">DuckDuckGo</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="9" r="6" fill="#fff" stroke="#de5833" stroke-width="1.5"/><path d="M15 7.5l6 1.5-5 2.5z" fill="#f7b500"/><circle cx="9" cy="8" r="1.2" fill="#333"/></svg>
+            </button>
+            <button class="search-engine-button" type="submit" formaction="https://www.google.com/search" title="Zoek met Google" aria-label="Zoek met Google">
+                <span class="btn-label">Google</span>
+                <svg class="btn-icon" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>
+            </button>
+            <button class="search-engine-button" type="submit" formaction="https://www.qwant.com/" title="Zoek met Qwant" aria-label="Zoek met Qwant">
+                <span class="btn-label">Qwant</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="#5c2d91"/><path d="M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z" fill="#fff"/><path d="M15.5 15.5l4 4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+            </button>
+            <button class="search-engine-button" type="submit" formaction="https://www.bing.com/search" title="Zoek met Bing" aria-label="Zoek met Bing">
+                <span class="btn-label">Bing</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#008373" d="M5 3l5 2v13.5L5 16z"/><path fill="#00a4ef" d="M10 5l9 3.5-4.5 4L19 19.5 10 16z"/></svg>
+            </button>
+            </div>
         </form>
     </div>
     <section>
@@ -685,6 +706,17 @@
         document.body.scrollTop = 0;
         document.documentElement.scrollTop = 0;
     }
+
+    // Briefly glow the search buttons when the user starts typing in the search field
+    var searchInput = document.querySelector(".search-engine-input");
+    var searchButtons = document.querySelectorAll(".search-engine-button");
+    searchInput.addEventListener("input", function () {
+        searchButtons.forEach(function (btn) {
+            btn.classList.remove("glow");
+            void btn.offsetWidth; // force reflow so the animation restarts on every keystroke
+            btn.classList.add("glow");
+        });
+    });
 </script>
 
 </html>

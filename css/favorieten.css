@@ -102,8 +102,8 @@ li {
 }
 
 .search-engine-input {
-  box-shadow: 3px 3px 3px #666;
-  opacity: 0.8;
+  background-color: rgba(255, 255, 255, 0.568);
+  box-shadow: 5px 5px 5px #1a1a1ab4;
   width: 50%;
   max-width: 1200px;
   height: 40px;
@@ -111,30 +111,72 @@ li {
   resize: vertical;
   margin: 0px;
   overflow: hidden;
-  border-radius: 10px 0px 0px 10px;
-  border-left: 1px solid #333;
-  border-top: 1px solid #333;
-  border-bottom: 1px solid #333;
+  border-radius: 10px 30px 15px;
+  border: 1px solid #242424b9;
+}
+
+.search-engine-input:focus,
+.search-engine-input:not(:placeholder-shown) {
+  background-color: rgba(255, 255, 255, 0.853);
+  outline: none;
+}
+
+.search-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .search-engine-button {
-  box-shadow: 3px 3px 3px #666;
-  opacity: 0.8;
-  background-color: lightgreen;
-  width: 90px;
+  background-color: rgba(255, 255, 255, 0.568);
+  box-shadow: 5px 5px 5px #1a1a1ab4;
   height: 42px;
-  padding: 0px;
-  margin: 0px;
-  margin-left: -3px;
-  border-radius: 0px 10px 10px 0px;
-  border-right: 1px solid #333;
-  border-top: 1px solid #333;
-  border-bottom: 1px solid #333;
+  padding: 0px 16px;
+  border-radius: 10px 30px 15px;
+  border: 1px solid #242424b9;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.95em;
+  white-space: nowrap;
+  transition: all 500ms ease-in;
+}
+
+.search-engine-button .btn-icon {
+  display: none;
+  width: 22px;
+  height: 22px;
 }
 
 .search-engine-button:hover {
-  background-color: #5dd25e;
-  opacity: 0.8;
+  background-color: rgba(255, 255, 255, 0.853);
+  transition: all 100ms ease-out;
+}
+
+@keyframes button-glow {
+  0% {
+    box-shadow: 5px 5px 5px #1a1a1ab4;
+  }
+  40% {
+    box-shadow: 0 0 18px 6px rgba(255, 255, 255, 0.9);
+  }
+  100% {
+    box-shadow: 5px 5px 5px #1a1a1ab4;
+  }
+}
+
+.search-engine-button.glow {
+  animation: button-glow 0.7s ease-out;
 }
 
 header titlebar h1 {
@@ -256,12 +298,21 @@ header navigation h1 {
   }
 
   .search-engine-input {
-    width: 65%;
+    width: 90%;
   }
 
   .search-engine-button {
-    width: 7%;
-    min-width: 50px;
+    padding: 0px;
+    width: 42px;
+    min-width: 42px;
+  }
+
+  .search-engine-button .btn-label {
+    display: none;
+  }
+
+  .search-engine-button .btn-icon {
+    display: block;
   }
 }
 
